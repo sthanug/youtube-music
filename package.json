@@ -11,14 +11,33 @@
   ],
   "activationEvents": [],
   "main": "./dist/extension.js",
-  "contributes": {
-    "commands": [
+"contributes": {
+  "commands": [
+    {
+      "command": "youtube-music.open",
+      "title": "YouTube Music"
+    }
+  ],
+  "viewsContainers": {
+    "activitybar": [
       {
-        "command": "youtube-music.open",
-        "title": "Youtube Music"
+        "id": "youtubeMusic",
+        "title": "YouTube Music",
+        "icon": "media/music.svg"
       }
     ]
   },
+  "views": {
+    "youtubeMusic": [
+      {
+        "type": "webview",
+        "id": "youtubeMusic.player",
+        "name": "Music Player",
+        "icon": "media/music.svg"
+      }
+    ]
+  }
+},
   "scripts": {
     "vscode:prepublish": "npm run package",
     "compile": "npm run check-types && npm run lint && node esbuild.js",

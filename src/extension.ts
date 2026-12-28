@@ -5,17 +5,23 @@ import * as vscode from 'vscode';
 // This method is called when your extension is activated
 // Your extension is activated the very first time the command is executed
 export function activate(context: vscode.ExtensionContext) {
-    vscode.commands.registerCommand('youtube-music.open', () => {
-	const panel = vscode.window.createWebviewPanel(
-    'youtubeMusic',
-    'YouTube Music',
-    vscode.ViewColumn.One,
-    {
-        enableScripts: true
-    }
-);
-	
-panel.webview.html = `
+    const provider = new YouTubeMusicViewProvider();
+
+    context.subscriptions.push(
+        vscode.window.registerWebviewViewProvider(
+            'youtubeMusic.player',
+            provider
+        )
+    );
+}
+
+class YouTubeMusicViewProvider implements vscode.WebviewViewProvider {
+    resolveWebviewView(webviewView: vscode.WebviewView) {
+        webviewView.webview.options = {
+            enableScripts: true
+        };
+
+        webviewView.webview.html = `
 <!DOCTYPE html>
 <html>
 <head>
@@ -89,7 +95,7 @@ panel.webview.html = `
 </body>
 </html>
 `;
-    });
+    }
 }
 
 // This method is called when your extension is deactivated
